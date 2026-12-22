@@ -1,0 +1,37 @@
+{
+  "name": "kiddliu",
+  "owner": {
+    "name": "Kidd Liu"
+  },
+  "description": "Personal daily skill set for Claude Code",
+  "plugins": [
+    {
+      "name": "archify",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/tt-a1i/archify.git",
+        "path": "archify",
+        "sha": "35b223035dc0f99287838ed3d51f9ac373877ffe"
+      }
+    },
+    {
+      "name": "patent-disclosure-skill",
+      "source": {
+        "source": "github",
+        "repo": "handsomestWei/patent-disclosure-skill",
+        "sha": "c314bf1caa87b67bd4af0bb35b8023b340c0b18e"
+      },
+      "strict": false,
+      "skills": ["."]
+    },
+    {
+      "name": "ppt-master",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/hugohe3/ppt-master.git",
+        "path": "skills",
+        "sha": "d643acb3e500deafd46ad53f05a6b540fc96c725"
+      }
+    }
+  ]
+}

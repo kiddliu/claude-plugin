@@ -1,0 +1,63 @@
+{
+  "marketplace": "kiddliu",
+  "upstreams": [
+    {
+      "plugin": "archify",
+      "repo": "tt-a1i/archify",
+      "branch": "main",
+      "pin": "35b223035dc0f99287838ed3d51f9ac373877ffe",
+      "upstreamVersion": "3.4.0",
+      "syncedAt": "2026-12-22T05:07:53Z",
+      "requiredPaths": ["archify/SKILL.md", "archify/bin/archify.mjs"],
+      "versionSource": {
+        "path": "archify/skill-release.json",
+        "format": "json",
+        "pointer": "version"
+      }
+    },
+    {
+      "plugin": "patent-disclosure-skill",
+      "repo": "handsomestWei/patent-disclosure-skill",
+      "branch": "main",
+      "pin": "c314bf1caa87b67bd4af0bb35b8023b340c0b18e",
+      "upstreamVersion": "5.7.0",
+      "syncedAt": "2026-12-22T05:07:53Z",
+      "requiredPaths": [
+        "SKILL.md",
+        "skills/patent-application/SKILL.md",
+        "skills/patent-chart/SKILL.md",
+        "skills/patent-disclosure/SKILL.md",
+        "skills/patent-distill/SKILL.md",
+        "skills/patent-docket/SKILL.md",
+        "skills/patent-exam-policy/SKILL.md",
+        "skills/patent-layout/SKILL.md",
+        "skills/patent-map/SKILL.md",
+        "skills/patent-oa/SKILL.md",
+        "skills/patent-reader/SKILL.md",
+        "skills/patent-search/SKILL.md"
+      ],
+      "versionSource": {
+        "path": "SKILL.md",
+        "format": "frontmatter",
+        "pointer": "version"
+      }
+    },
+    {
+      "plugin": "ppt-master",
+      "repo": "hugohe3/ppt-master",
+      "branch": "main",
+      "pin": "d643acb3e500deafd46ad53f05a6b540fc96c725",
+      "upstreamVersion": "8.0.0",
+      "syncedAt": "2026-12-22T05:07:53Z",
+      "requiredPaths": [
+        "skills/.claude-plugin/plugin.json",
+        "skills/ppt-master/SKILL.md"
+      ],
+      "versionSource": {
+        "path": "skills/ppt-master/SKILL.md",
+        "format": "frontmatter",
+        "pointer": "metadata.version"
+      }
+    }
+  ]
+}
