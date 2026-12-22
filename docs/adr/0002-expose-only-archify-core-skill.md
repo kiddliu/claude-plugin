@@ -4,7 +4,7 @@ The marketplace exposes only `archify`'s core skill (via a `git-subdir` source a
 
 ## Considered Options
 
-- **Whole-repo skill bundle exposing `archify` + `archify-pr`** — works directly, but 165 MB per cache version and a heavier clone on every update.
+- **Whole-repo entry declaring `archify` + `archify-pr`** — works directly, but 165 MB per cache version and a heavier clone on every update.
 - **Separate `archify-pr` plugin** — 60 KB, but requires the core to be separately installed at a global path or `ARCHIFY_BIN` to be set; not self-contained.
 - **Vendoring a minimal two-skill archify plugin** — works, but breaks the no-upstream-source rule.
 - **Core `archify` only (chosen)** — 29 MB cache, self-contained, fully direct.

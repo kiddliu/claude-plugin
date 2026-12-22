@@ -1,6 +1,6 @@
 # claude-plugin
 
-A personal Claude Code plugin marketplace (`kiddliu`) that keeps Kidd Liu's daily skill set up to date from upstream repositories. Entry declarations reuse upstream's plugin manifest where one exists (`ppt-master`); manifest-less upstreams are exposed as skill bundles pinned by commit.
+A personal Claude Code plugin marketplace (`kiddliu`) that keeps Kidd Liu's daily skill set up to date from upstream repositories. Entry declarations reuse upstream's plugin manifest where one exists (`ppt-master`); manifest-less upstreams are exposed through marketplace-declared skill paths and pinned by commit.
 
 ## Plugins
 
@@ -47,7 +47,7 @@ Third-party marketplaces do not auto-update by default. Enable it for `kiddliu` 
 
 To update manually:
 
-- In `/plugin`: **Marketplaces** → **Update marketplace** (refreshes the listing and installed plugins), or
+- In `/plugin`: **Marketplaces** → **Update marketplace** (updates the listing and installed plugins), or
 - From a shell: `claude plugin marketplace update kiddliu`, then `claude plugin update archify@kiddliu` (and likewise for the other plugins).
 
 ## Prerequisites (one-time)
@@ -55,11 +55,11 @@ To update manually:
 Claude Code does not install Python dependencies or browsers for plugins. Install these once into your normal environment; they persist across plugin updates.
 
 - **`archify`** — Node.js ≥ 18 and a Chromium-based browser (Chrome/Chromium/Edge) for browser checks and export. No `npm install` is required inside the skill.
-- **`patent-disclosure-skill`** — Python 3.9+, the pip packages in upstream's `requirements.txt`, and Chrome/Edge (or a Playwright-installed Chromium). Optional extras are described in upstream's `INSTALL.md`. After installing the plugin:
+- **`patent-disclosure-skill`** — Python 3.9+, the pip packages in upstream's `requirements.txt`, and Chrome/Edge (or a Playwright-installed Chromium). Optional extras are described in upstream's `INSTALL.md`. After installing the plugin (the `*` glob picks the currently installed version; re-run if upstream changes its requirements):
   ```sh
   python3 -m pip install -r "$(ls -dt ~/.claude/plugins/cache/kiddliu/patent-disclosure-skill/*/requirements.txt | head -n 1)"
   ```
-- **`ppt-master`** — Python 3.10–3.14 and the pip packages in `skills/ppt-master/requirements.txt` (Pandoc is optional for legacy formats). After installing the plugin:
+- **`ppt-master`** — Python 3.10–3.14 and the pip packages in `skills/ppt-master/requirements.txt` (Pandoc is optional for legacy formats). After installing the plugin (re-run if upstream changes its requirements):
   ```sh
   python3 -m pip install -r "$(ls -dt ~/.claude/plugins/cache/kiddliu/ppt-master/*/ppt-master/requirements.txt | head -n 1)"
   ```
@@ -69,7 +69,7 @@ Claude Code does not install Python dependencies or browsers for plugins. Instal
 - Each marketplace entry points directly at an upstream repository pinned to a full commit SHA; no upstream source code is stored here.
 - Manifests omit `version`, so Claude Code derives each plugin's version from the pinned commit. Changing a pin is the update signal.
 - The `Sync upstream skill pins` GitHub Actions workflow runs daily at 06:00 Asia/Shanghai (22:00 UTC) and on manual `workflow_dispatch`. It resolves each upstream's default-branch head, checks that expected upstream files exist at the new commit, runs `claude plugin validate --strict`, and pushes the updated pins to `main` only if every check passes. On any failure it exits without changing the pins, leaving the last known-good state in place.
-- `sources.json` records each upstream's repository, branch, pin, upstream version, last sync time, expected paths, and where the upstream version is read from.
+- `sources.json` records each upstream's repository, default branch, pin, upstream version, when the pin last advanced, expected paths, and where the upstream version is read from.
 - See `docs/adr/0001-reference-upstream-sources-directly-pinned-by-sha.md` and `docs/adr/0002-expose-only-archify-core-skill.md` for the decisions behind this design.
 
 ## Credits

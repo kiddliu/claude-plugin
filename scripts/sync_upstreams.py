@@ -53,7 +53,11 @@ def _api_get(api_url, token, path):
         raise SyncError(f"GitHub API request failed for {path}: {exc}") from exc
 
 
-def _resolve_head(api_url, token, repo, branch):
+def _resolve_head(api_url, token, repo):
+    repo_data = _api_get(api_url, token, f"/repos/{repo}")
+    branch = repo_data.get("default_branch") if isinstance(repo_data, dict) else None
+    if not isinstance(branch, str) or not branch:
+        raise SyncError(f"{repo}: repository metadata has no default_branch")
     data = _api_get(
         api_url,
         token,
@@ -62,19 +66,19 @@ def _resolve_head(api_url, token, repo, branch):
     sha = data.get("sha") if isinstance(data, dict) else None
     if not isinstance(sha, str) or len(sha) != FULL_SHA_LEN:
         raise SyncError(f"{repo}: unexpected commit response for branch {branch!r}")
-    return sha
+    return branch, sha
+
+
+def _contents_path(repo, path, sha):
+    quoted = urllib.parse.quote(path, safe="/")
+    return f"/repos/{repo}/contents/{quoted}?ref={sha}"
 
 
 def _fetch_contents(api_url, token, repo, sha, path):
-    quoted = urllib.parse.quote(path, safe="/")
-    data = _api_get(
-        api_url,
-        token,
-        f"/repos/{repo}/contents/{quoted}?ref={sha}",
-    )
-    if isinstance(data, list):
+    data = _api_get(api_url, token, _contents_path(repo, path, sha))
+    if not isinstance(data, dict) or data.get("type") == "dir":
         raise SyncError(f"{repo}:{path} is a directory, expected a file")
-    content = data.get("content") if isinstance(data, dict) else None
+    content = data.get("content")
     if not isinstance(content, str):
         raise SyncError(f"{repo}:{path} has no content at {sha}")
     try:
@@ -85,8 +89,9 @@ def _fetch_contents(api_url, token, repo, sha, path):
 
 def _check_required_paths(api_url, token, repo, sha, paths):
     for path in paths:
-        quoted = urllib.parse.quote(path, safe="/")
-        _api_get(api_url, token, f"/repos/{repo}/contents/{quoted}?ref={sha}")
+        data = _api_get(api_url, token, _contents_path(repo, path, sha))
+        if not isinstance(data, dict) or data.get("type") != "file":
+            raise SyncError(f"{repo}: required path {path!r} is not a file at {sha}")
 
 
 def _strip_quotes(value):
@@ -183,12 +188,16 @@ def _update_marketplace_pin(marketplace, plugin_name, new_sha):
     raise SyncError(f"marketplace.json: no plugin entry named {plugin_name!r}")
 
 
+def _dump_json(data):
+    return json.dumps(data, indent=2) + "\n"
+
+
 def _validate_marketplace(marketplace):
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
         (tmp_dir / ".claude-plugin").mkdir()
         (tmp_dir / ".claude-plugin" / "marketplace.json").write_text(
-            json.dumps(marketplace, indent=2) + "\n"
+            _dump_json(marketplace)
         )
         try:
             result = subprocess.run(
@@ -208,7 +217,7 @@ def _validate_marketplace(marketplace):
 
 
 def _write_json(path, data):
-    path.write_text(json.dumps(data, indent=2) + "\n")
+    path.write_text(_dump_json(data))
 
 
 def sync():
@@ -236,27 +245,31 @@ def sync():
             raise SyncError("sources.json: each upstream must be an object")
         plugin = upstream.get("plugin")
         repo = upstream.get("repo")
-        branch = upstream.get("branch")
-        if not all(isinstance(value, str) and value for value in (plugin, repo, branch)):
-            raise SyncError("sources.json: each upstream needs plugin, repo, and branch")
-        head = _resolve_head(api_url, token, repo, branch)
-        if head == upstream.get("pin"):
+        if not all(isinstance(value, str) and value for value in (plugin, repo)):
+            raise SyncError("sources.json: each upstream needs plugin and repo")
+        branch, head = _resolve_head(api_url, token, repo)
+        if head == upstream.get("pin") and branch == upstream.get("branch"):
             print(f"{plugin}: up to date at {head}")
             continue
 
-        required = upstream.get("requiredPaths") or []
-        if not isinstance(required, list) or not all(isinstance(p, str) and p for p in required):
-            raise SyncError(f"{plugin}: requiredPaths must be a list of paths")
+        required = upstream.get("requiredPaths")
+        if (
+            not isinstance(required, list)
+            or not required
+            or not all(isinstance(p, str) and p for p in required)
+        ):
+            raise SyncError(f"{plugin}: requiredPaths must be a non-empty list of paths")
         _check_required_paths(api_url, token, repo, head, required)
         version = _read_upstream_version(
             api_url, token, repo, head, upstream.get("versionSource")
         )
         _update_marketplace_pin(marketplace, plugin, head)
+        upstream["branch"] = branch
         upstream["pin"] = head
         upstream["upstreamVersion"] = version
         upstream["syncedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        changed.append((plugin, head, version))
-        print(f"{plugin}: advanced to {head} (upstream version {version})")
+        changed.append(plugin)
+        print(f"{plugin}: advanced to {head} on {branch} (upstream version {version})")
 
     if not changed:
         print("All upstreams up to date.")

@@ -25,6 +25,7 @@ class FakeGitHub:
     def __init__(self):
         self.commits = {}  # (repo, branch) -> sha
         self.files = {}  # (repo, sha, path) -> bytes | DIR_MARKER
+        self.default_branches = {}  # repo -> branch (defaults to "main")
         self.fail_commits_for = set()  # repo -> 500 on commit lookup
 
         state = self
@@ -36,9 +37,14 @@ class FakeGitHub:
             def do_GET(self):
                 parsed = urlparse(self.path)
                 parts = [unquote(p) for p in parsed.path.split("/") if p]
-                if len(parts) < 4 or parts[0] != "repos":
+                if len(parts) < 3 or parts[0] != "repos":
                     return self._json(404, {"message": "Not Found"})
                 repo = f"{parts[1]}/{parts[2]}"
+                if len(parts) == 3:
+                    return self._json(
+                        200,
+                        {"default_branch": state.default_branches.get(repo, "main")},
+                    )
                 if parts[3] == "commits" and len(parts) == 5:
                     if repo in state.fail_commits_for:
                         return self._json(500, {"message": "boom"})
@@ -290,6 +296,48 @@ class SyncScriptTestCase(unittest.TestCase):
         self.assertEqual(self.read_files(), before)
         self.assertFalse(self.validator_log.exists())
         self.assertIn("500", result.stderr)
+
+    def test_follows_upstream_default_branch(self):
+        self.fake.default_branches["o/alpha"] = "trunk"
+        self.fake.commits[("o/alpha", "trunk")] = SHA_B
+        self.fake.files[("o/alpha", SHA_B, "SKILL.md")] = skill_md("2.0.0")
+        self.write_files()
+
+        result = self.run_sync()
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        sources = json.loads((self.repo_dir / "sources.json").read_text())
+        upstream = sources["upstreams"][0]
+        self.assertEqual(upstream["branch"], "trunk")
+        self.assertEqual(upstream["pin"], SHA_B)
+        self.assertEqual(upstream["upstreamVersion"], "2.0.0")
+
+    def test_missing_required_paths_config_fails(self):
+        del self.sources["upstreams"][0]["requiredPaths"]
+        self.fake.commits[("o/alpha", "main")] = SHA_B
+        self.fake.files[("o/alpha", SHA_B, "SKILL.md")] = skill_md("2.0.0")
+        self.write_files()
+        before = self.read_files()
+
+        result = self.run_sync()
+
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.read_files(), before)
+        self.assertFalse(self.validator_log.exists())
+
+    def test_required_path_must_be_a_file(self):
+        self.sources["upstreams"][0]["requiredPaths"].append("some-dir")
+        self.fake.commits[("o/alpha", "main")] = SHA_B
+        self.fake.files[("o/alpha", SHA_B, "SKILL.md")] = skill_md("2.0.0")
+        self.fake.files[("o/alpha", SHA_B, "some-dir")] = DIR_MARKER
+        self.write_files()
+        before = self.read_files()
+
+        result = self.run_sync()
+
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.read_files(), before)
+        self.assertFalse(self.validator_log.exists())
 
     def test_one_failing_upstream_leaves_all_pins_unchanged(self):
         self.add_beta_upstream()

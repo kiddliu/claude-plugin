@@ -1,4 +1,4 @@
-# Reference upstream skill repos directly, pinned by SHA and refreshed daily
+# Reference upstream skill repos directly, pinned by SHA and advanced daily
 
 The marketplace catalog references each upstream repository as an external plugin source pinned to a full commit SHA rather than vendoring skill files into this repository. A daily sync workflow resolves each upstream default-branch head, updates the pins, validates the result, and pushes directly to `main`; on any failure it leaves the last known-good pins in place. We chose this to keep the marketplace repository minimal — no upstream source code — while keeping freshness automatic and every change traceable to upstream commits.
 
