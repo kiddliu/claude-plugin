@@ -11,7 +11,7 @@
         "source": "git-subdir",
         "url": "https://github.com/tt-a1i/archify.git",
         "path": "archify",
-        "sha": "35b223035dc0f99287838ed3d51f9ac373877ffe"
+        "sha": "9a57bf7c53b9cb9b5b2e9ebcca116c3afd493c30"
       }
     },
     {
@@ -19,10 +19,12 @@
       "source": {
         "source": "github",
         "repo": "handsomestWei/patent-disclosure-skill",
-        "sha": "c314bf1caa87b67bd4af0bb35b8023b340c0b18e"
+        "sha": "5ef3fe8cd6d591fa2ab41337c1d064fb8b928d09"
       },
       "strict": false,
-      "skills": ["."]
+      "skills": [
+        "."
+      ]
     },
     {
       "name": "ppt-master",
@@ -30,7 +32,7 @@
         "source": "git-subdir",
         "url": "https://github.com/hugohe3/ppt-master.git",
         "path": "skills",
-        "sha": "d643acb3e500deafd46ad53f05a6b540fc96c725"
+        "sha": "97b486f12fcd41a1741fdfd9f590e6610cb4a8ff"
       }
     }
   ]
