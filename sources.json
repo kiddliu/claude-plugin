@@ -5,9 +5,9 @@
       "plugin": "archify",
       "repo": "tt-a1i/archify",
       "branch": "main",
-      "pin": "4bf3d33a43a7f95e8c0af6c6194eafda4fcc8c87",
+      "pin": "4e9bcf344738873b4ae4601aee8be5a47262ddfa",
       "upstreamVersion": "3.5.0",
-      "syncedAt": "2026-12-28T01:45:43Z",
+      "syncedAt": "2026-12-29T04:03:04Z",
       "requiredPaths": [
         "archify/SKILL.md",
         "archify/bin/archify.mjs"
@@ -49,9 +49,9 @@
       "plugin": "ppt-master",
       "repo": "hugohe3/ppt-master",
       "branch": "main",
-      "pin": "cd1a7004be45eed9692b63d554f09d381dd6d8eb",
+      "pin": "e6207f9d44726291c94f64d3a505a972386a265b",
       "upstreamVersion": "8.3.0",
-      "syncedAt": "2026-12-28T01:45:45Z",
+      "syncedAt": "2026-12-29T04:03:06Z",
       "requiredPaths": [
         "skills/.claude-plugin/plugin.json",
         "skills/ppt-master/SKILL.md"

@@ -11,7 +11,7 @@
         "source": "git-subdir",
         "url": "https://github.com/tt-a1i/archify.git",
         "path": "archify",
-        "sha": "4bf3d33a43a7f95e8c0af6c6194eafda4fcc8c87"
+        "sha": "4e9bcf344738873b4ae4601aee8be5a47262ddfa"
       }
     },
     {
@@ -32,7 +32,7 @@
         "source": "git-subdir",
         "url": "https://github.com/hugohe3/ppt-master.git",
         "path": "skills",
-        "sha": "cd1a7004be45eed9692b63d554f09d381dd6d8eb"
+        "sha": "e6207f9d44726291c94f64d3a505a972386a265b"
       }
     }
   ]
