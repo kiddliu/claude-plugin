@@ -19,7 +19,7 @@
       "source": {
         "source": "github",
         "repo": "handsomestWei/patent-disclosure-skill",
-        "sha": "5ef3fe8cd6d591fa2ab41337c1d064fb8b928d09"
+        "sha": "ac443e771652cf9ba986a7bf731e01f73d397cfe"
       },
       "strict": false,
       "skills": [
@@ -32,7 +32,7 @@
         "source": "git-subdir",
         "url": "https://github.com/hugohe3/ppt-master.git",
         "path": "skills",
-        "sha": "e6207f9d44726291c94f64d3a505a972386a265b"
+        "sha": "0782993c5b4a33ebc2b907725ec59f905a54d1a7"
       }
     }
   ]

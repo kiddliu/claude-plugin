@@ -22,9 +22,9 @@
       "plugin": "patent-disclosure-skill",
       "repo": "handsomestWei/patent-disclosure-skill",
       "branch": "main",
-      "pin": "5ef3fe8cd6d591fa2ab41337c1d064fb8b928d09",
+      "pin": "ac443e771652cf9ba986a7bf731e01f73d397cfe",
       "upstreamVersion": "5.7.0",
-      "syncedAt": "2026-12-25T02:30:49Z",
+      "syncedAt": "2026-12-30T02:18:40Z",
       "requiredPaths": [
         "SKILL.md",
         "skills/patent-application/SKILL.md",
@@ -49,9 +49,9 @@
       "plugin": "ppt-master",
       "repo": "hugohe3/ppt-master",
       "branch": "main",
-      "pin": "e6207f9d44726291c94f64d3a505a972386a265b",
+      "pin": "0782993c5b4a33ebc2b907725ec59f905a54d1a7",
       "upstreamVersion": "8.3.0",
-      "syncedAt": "2026-12-29T04:03:06Z",
+      "syncedAt": "2026-12-30T02:18:41Z",
       "requiredPaths": [
         "skills/.claude-plugin/plugin.json",
         "skills/ppt-master/SKILL.md"
