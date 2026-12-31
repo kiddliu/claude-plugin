@@ -49,9 +49,9 @@
       "plugin": "ppt-master",
       "repo": "hugohe3/ppt-master",
       "branch": "main",
-      "pin": "0782993c5b4a33ebc2b907725ec59f905a54d1a7",
-      "upstreamVersion": "8.3.0",
-      "syncedAt": "2026-12-30T02:18:41Z",
+      "pin": "d30c0e26ee7ed401d98bbecef55eb79b927a72f3",
+      "upstreamVersion": "8.4.1",
+      "syncedAt": "2026-12-31T02:00:12Z",
       "requiredPaths": [
         "skills/.claude-plugin/plugin.json",
         "skills/ppt-master/SKILL.md"
